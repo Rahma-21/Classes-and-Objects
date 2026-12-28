@@ -18,6 +18,25 @@ interface Todo {
 }
 
 // Write the class TodoList here.
+class TodoList{
+  constructor(private arr: Todo[] = [] , private nextId: number = 1 ){}
+
+  add(title: string){
+    this.arr.push({title, done: false, id: this.nextId++})
+  }
+  toggle(id: number){
+    const foundTodo = this.arr.filter((todo) => todo.id === id)[0];
+    foundTodo.done = !foundTodo.done;
+    // foundTodo.done = true;
+  }
+
+  get remaining() {
+   return this.arr.filter((t ) => !t.done).length;
+  } 
+ get all() {
+  return this.arr;
+ }
+}
 
 const list = new TodoList();
 list.add("Learn classes");
@@ -25,4 +44,26 @@ list.add("Do homework");
 list.toggle(1);
 
 console.log(list.remaining);
-list.all().forEach((todo) => console.log((todo.done ? "[x] " : "[ ] ") + todo.title));
+list.all.forEach((todo) => console.log((todo.done ? "[x] " : "[ ] ") + todo.title));
+
+// another way to solve
+// class TodoList1{
+//   constructor(private arr: Todo[] = [] , private nextId: number = 0 ){}
+
+//   add(title: string){
+//     this.arr.push({title, done: false, id: this.nextId})
+//   }
+//   toggle(id: number){
+//     // const foundTodo = this.arr.filter((todo) => todo.id === id)[0];
+//     const foundTodo= this.arr [id - 1];
+//     foundTodo.done = !foundTodo.done;
+//     // foundTodo.done = true;
+//   }
+
+//   get remaining() {
+//    return this.arr.filter((t ) => !t.done).length;
+//   } 
+//  get all() {
+//   return this.arr;
+//  }
+// }

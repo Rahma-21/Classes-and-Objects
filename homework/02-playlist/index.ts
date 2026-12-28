@@ -19,7 +19,31 @@ interface Song {
   seconds: number;
 }
 
-// Write the class Playlist here.
+// Write the class Playlist here.   
+class Playlist{    
+
+  constructor(private songs: Song[] = [], private position: number = 0){}
+
+  add(song: Song){
+    this.songs.push(song);
+  }
+
+  next(){
+    
+    if(this.songs.length === 0) return undefined;
+
+    const cSong = this.songs[this.position]; 
+
+    this.position = (this.position + 1 ) % this.songs.length;
+
+    
+    return cSong;
+  }
+
+  get duration(){
+    return this.songs.reduce((sum , sec) => sum + sec.seconds ,0);
+  }
+}
 
 const playlist = new Playlist();
 console.log(playlist.next()?.title ?? "empty");

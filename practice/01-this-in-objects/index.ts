@@ -17,6 +17,9 @@ const product = {
   count: 2,
 
   // Write the methods total and label here.
+  total() { return this.price * this.count;},
+  label() { return `${this.title} x ${this.count} = ${this.total()}`; }
+                      //  console.log(this.title + " x " + this.count + "=" + this.total() )
 };
 
 console.log(product.total());
